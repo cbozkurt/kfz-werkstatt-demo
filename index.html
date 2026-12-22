@@ -1102,7 +1102,7 @@ const DEL=()=>l('Silindi.','Gelöscht.');
 const ACT={
   toSite(){go('start')},nav(i){close_();go(i)},
   lang(i){lang=i;save();const n=dlgNow;render();if(n)open_(...n)},
-  reset(){setTimeout(cleanF,500);close_();asked('');commit(()=>{D=seed();fix();sent='';huF=null},l('Demo başa döndü.','Demo ist zurückgesetzt.'))},
+  reset(){close_();asked('');commit(()=>{D=seed();fix();sent='';huF=null},l('Demo başa döndü.','Demo ist zurückgesetzt.'))},
   undo(){if(undo){D=JSON.parse(undo);fix();undo=null;save();close_();render();TO.hidden=true}},
   plus(){open_('plus')},more(){open_('more')},notif(){open_('notif')},pushX(){$('#push').hidden=true},pushGo(){$('#push').hidden=true;close_();sent='';go('termine')},
   pushTest(){close_();push(sample_(),true)},pushOn(){Notification.requestPermission().then(p=>{open_('notif');if(p==='granted')push(sample_(),true)})},
