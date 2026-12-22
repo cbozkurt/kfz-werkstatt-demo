@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="de-AT">
+<html lang="de-AT" data-host>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Werkstatt am Kanal</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Demo: Webseite und Verwaltung für eine Kfz-Werkstatt. Alle Daten sind erfunden.">
+<meta name="theme-color" content="#1b1b1d">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
@@ -139,12 +143,43 @@ dialog form,dialog .dv{padding:22px;display:grid;gap:16px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1b1b1d;color:#fff;border:1px solid #55555a;border-radius:8px;padding:8px 10px 8px 18px;display:flex;gap:12px;align-items:center;z-index:50;width:max-content;max-width:calc(100vw - 24px)}
 #toast[hidden]{display:none}#toast button{background:#fff;color:#1b1b1d;border:0;border-radius:5px;min-height:40px;padding:4px 14px;font-weight:600}
 .wr{color:var(--warn);background:var(--warnbg);border-radius:6px;padding:10px 14px}
+
+/* Panel als App auf dem Telefon */
+#bell{position:relative;display:flex;align-items:center;min-width:44px;justify-content:center}#bell svg{width:22px;height:22px}#bell b{position:absolute;top:0;right:2px;background:var(--brand);color:#fff;border-radius:9px;font-size:13px;line-height:18px;min-width:18px;padding:0 4px}
+#tabs{display:none}.ph{display:none}.hd{flex-wrap:nowrap!important}#bar .sh{display:none}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.menu .b{min-height:64px}
+#push{position:fixed;z-index:60;top:calc(10px + env(safe-area-inset-top,0px));left:50%;width:min(420px,calc(100vw - 20px));transform:translateX(-50%);background:light-dark(#fff,#2c2c30);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 34px #0006;padding:12px 14px;display:grid;grid-template-columns:40px minmax(0,1fr) 44px;gap:12px;align-items:center;text-align:left}
+#push[hidden]{display:none}#push .ic{width:40px;height:40px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center}#push .ic svg{width:24px}#push button.go{border:0;background:none;padding:0;text-align:left;min-height:44px}
+@media(prefers-reduced-motion:no-preference){#push{animation:drop .35s cubic-bezier(.2,.9,.3,1.15)}@keyframes drop{from{transform:translate(-50%,-130%)}}main.go{animation:go .2s ease-out}@keyframes go{from{opacity:0;transform:translateY(10px)}}}
+@media(max-width:959px){
+#pan nav{display:none}#pan main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+#tabs{position:fixed;z-index:15;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+#tabs a,#tabs button{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;border:0;background:none;color:var(--mut);text-decoration:none;font-size:13px;font-weight:600;padding:0;touch-action:manipulation}
+#tabs svg{width:25px;height:25px}#tabs [aria-current]{color:var(--link)}#tabs .plus span{width:50px;height:50px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center}#tabs .plus:active span{transform:scale(.93)}
+#tabs b{position:absolute;top:3px;left:calc(50% + 7px);background:var(--brand);color:#fff;border-radius:9px;min-width:18px;line-height:18px;font-size:13px;text-align:center;padding:0 4px}
+.app #toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:640px){
+#bar{flex-wrap:nowrap;gap:6px}.ph{display:block}.ph+.li{border-top:0}#bar .n{order:0;flex:1}#bar .lg,#bar #reset{display:none}#bar .sh{display:inline}
+.app h1{font-size:30px}.app main{gap:16px;padding-top:16px}.card{padding:15px}
+dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:calc(100dvh - 28px)}dialog form,dialog .dv{padding:8px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.hd{position:sticky;top:0;z-index:2;background:var(--card);padding-top:14px;touch-action:none}.hd::before{content:"";position:absolute;top:2px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--line)}
+[data-sw]{touch-action:pan-y;position:relative;background:var(--card)}[data-sw]>.row:last-child{flex:1 1 100%}[data-sw]>.row:last-child .b{flex:1}
+[data-sw].yes{background:var(--okbg)}[data-sw].no{background:var(--badbg)}
+.t.stack tr{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding-block:12px}.t.stack tr:active{background:var(--soft)}.t.stack td{display:block;padding:0}.t.stack td::before{display:none}
+.t.x-car td:nth-child(1),.t.x-tire td:nth-child(2){grid-area:1/1}.t.x-car td:nth-child(5),.t.x-tire td:nth-child(5){grid-area:1/2;text-align:right}.t.x-car td:nth-child(2){grid-area:2/1}.t.x-car td:nth-child(3){grid-area:2/2;font-size:14px;color:var(--mut)}.t.x-car td:nth-child(4){display:none}
+.t.x-cust td:nth-child(3){grid-area:2/1/3/3}.t.x-cust td:nth-child(2){grid-area:3/1/4/3;font-size:14px}.t.x-cust td:nth-child(4){grid-area:1/2}
+.t.x-doc td:nth-child(4){grid-area:1/2;font-weight:700}.t.x-doc td:nth-child(2){grid-area:3/1;font-size:14px;color:var(--mut)}.t.x-doc td:nth-child(5){grid-area:2/2/4/3}.t.x-doc td:nth-child(1){grid-area:1/1}
+.t.x-tire td:nth-child(1){grid-area:2/1}.t.x-tire td:nth-child(3){grid-area:3/1;font-size:14px}.t.x-tire td:nth-child(4){grid-area:2/2;font-size:14px;text-align:right}
+}
+@media(max-width:640px) and (prefers-reduced-motion:no-preference){dialog[open].up{animation:up .26s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(60%)}}[data-sw]{transition:transform .18s}[data-sw].drag{transition:none}}
 </style>
 </head>
 <body>
 <div id="bar"></div>
 <div id="app"></div>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="push" role="alert" hidden></div>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -361,9 +396,11 @@ const B=(a,i,t,c='')=>`<button class="b ${c}" data-a="${a}" data-i="${esc(i)}">$
 const head=(t,x='')=>`<div class="row sp"><h1>${t}</h1><div class="row">${x}</div></div>`;
 const huStrip=()=>`<div class="strip">${[-2,-1,0,1,2,3,4,5].map(i=>{const n=D.V.filter(v=>bucket(v)===i).length;return`<button data-a="huF" data-i="${i}" aria-pressed="${huF===i}"><span style="--s:54px">${i<0?`<svg class="plk" viewBox="0 0 100 120" aria-hidden="true"><rect x="1" y="1" width="98" height="118" rx="9" fill="${i===-2?'#a80f22':'#a86b00'}"/><path d="M50 30V68M50 84V90" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>`:plk(ym(i))}</span><span class="sm">${i===-2?l('Süresi doldu','Abgelaufen'):i<0?l('Toleransta','In Toleranz'):day(ym(i)).toLocaleDateString(loc(),{month:'long'})}</span><span class="num">${n}</span></button>`}).join('')}</div>`;
 const apRow=(t,full)=>{const i=tInfo(t);return`<div class="li"><strong style="min-width:3.2em">${esc(t.time)}</strong><div class="gr"><strong>${esc(t.svc)}</strong> <span class="mut">${esc(i.mod)}</span><br><span class="sm">${esc(i.name)}, ${esc(i.tel)}${t.note?`<br><span class="mut">„${esc(t.note)}“</span>`:''}</span></div>${kz(i.kz)}${full?(t.st==='fertig'?`<span class="tag ok">${l('Bitti','Erledigt')}</span>`:'<div class="row">'+B('doneT',t.id,l('İşi kaydet','Arbeit erfassen'))+B('editT',t.id,l('Düzenle','Ändern'))+'</div>'):''}</div>`};
-const reqRow=t=>`<div class="li"><div class="gr"><strong>${esc(t.svc)}</strong>, ${fd(t.date,{weekday:'short',day:'2-digit',month:'2-digit'})} ${esc(t.time)}<br><span class="sm">${esc(t.name)}, ${esc(t.tel)}${t.note?`<br><span class="mut">„${esc(t.note)}“</span>`:''}<br><span class="mut">${byKz(t.kz)?l('Kayıtlı araç','Fahrzeug ist bekannt'):l('Yeni müşteri, onaylayınca kaydı açılır','Neu, wird beim Bestätigen angelegt')}</span></span></div>${kz(t.kz)}${busy(t.date,t.time,t.id)>=D.W.cap?`<span class="tag bad">${l('Saat dolu','Zeit belegt')}</span>`:closed(t.date)?`<span class="tag bad">${l('O gün kapalı','An dem Tag geschlossen')}</span>`:''}<div class="row">${B('okT',t.id,l('Onayla','Bestätigen'),'p')}${B('noT',t.id,l('Reddet','Ablehnen'))}</div></div>`;
-const inqRow=a=>{const x=D.L.find(i=>i.id===a.lid);return`<div class="li"><div class="gr"><strong>${esc(x?.t||l('Silinmiş ilan','Gelöschte Anzeige'))}</strong><br><span class="sm">${esc(a.name)}, ${esc(a.tel)}<br><span class="mut">„${esc(a.msg)}“</span></span></div><div class="row">${B('inqOk',a.id,l('Cevaplandı','Beantwortet'))}</div></div>`};
+const call=n=>/\d{3}/.test(n)?`<a class="b" href="tel:${esc(n.replace(/[^\d+]/g,''))}">${l('Ara','Anrufen')}</a>`:'';
+const reqRow=t=>`<div class="li" data-sw="${t.id}"><div class="gr"><strong>${esc(t.svc)}</strong>, ${fd(t.date,{weekday:'short',day:'2-digit',month:'2-digit'})} ${esc(t.time)}<br><span class="sm">${esc(t.name)}, ${esc(t.tel)}${t.note?`<br><span class="mut">„${esc(t.note)}“</span>`:''}<br><span class="mut">${byKz(t.kz)?l('Kayıtlı araç','Fahrzeug ist bekannt'):l('Yeni müşteri, onaylayınca kaydı açılır','Neu, wird beim Bestätigen angelegt')}</span></span></div>${kz(t.kz)}${busy(t.date,t.time,t.id)>=D.W.cap?`<span class="tag bad">${l('Saat dolu','Zeit belegt')}</span>`:closed(t.date)?`<span class="tag bad">${l('O gün kapalı','An dem Tag geschlossen')}</span>`:''}<div class="row">${B('okT',t.id,l('Onayla','Bestätigen'),'p')}${B('noT',t.id,l('Reddet','Ablehnen'))}${call(t.tel)}</div></div>`;
+const inqRow=a=>{const x=D.L.find(i=>i.id===a.lid);return`<div class="li"><div class="gr"><strong>${esc(x?.t||l('Silinmiş ilan','Gelöschte Anzeige'))}</strong><br><span class="sm">${esc(a.name)}, ${esc(a.tel)}<br><span class="mut">„${esc(a.msg)}“</span></span></div><div class="row">${call(a.tel)}${B('inqOk',a.id,l('Cevaplandı','Beantwortet'))}</div></div>`};
 const none=t=>`<p class="mut" style="padding:10px 0">${t}</p>`;
+const swHint=()=>newT().length?`<p class="mut sm ph">${l('Sağa kaydır: onayla, sola kaydır: reddet','Nach rechts wischen: bestätigen, nach links: ablehnen')}</p>`:'';
 const newT=()=>D.T.filter(t=>t.st==='neu'), newA=()=>D.A.filter(a=>a.st==='neu');
 const huRows=vs=>vs.sort((a,b)=>a.hu<b.hu?-1:1).map(v=>{const k=K(v.kid),t=D.T.find(t=>t.vid===v.id&&t.st==='ok'&&/57a|Pickerl/.test(t.svc)&&t.date>=today());return`<div class="li"><span style="--s:52px">${plk(v.hu)}</span><div class="gr"><button class="lk" data-a="car" data-i="${v.id}">${esc(v.mod)}</button><br><span class="sm">${esc(k?.name)}, ${esc(k?.tel)}</span></div>${kz(v.kz)}${huTag(v)}<div class="row">${t?`<span class="tag ok">${l('Randevu','Termin')} ${fd(t.date,{day:'2-digit',month:'2-digit'})}</span>`:v.rem?`<span class="tag">${l('Hatırlatıldı','Erinnert')} ${fd(v.rem,{day:'2-digit',month:'2-digit'})}</span>`:''}${t?'':B('remind',v.id,l('Hatırlat','Erinnern'),v.rem?'':'p')+B('huT',v.id,l('Randevu ver','Termin'))}</div></div>`}).join('');
 const jobSum=j=>j.it.reduce((s,x)=>s+(+x.p||0),0);
@@ -377,10 +414,10 @@ panel(){const td=D.T.filter(t=>t.st!=='neu'&&t.st!=='nein').sort((a,b)=>(a.date+
   <section class="card"><div class="row sp" style="margin-bottom:12px"><h2>${l('Pickerl zamanı gelen araçlar','Fällige Pickerl')}</h2><span class="mut">${l(`${due.length} aracın Pickerl ayı geçti veya en geç gelecek ay`,`${due.length} Fahrzeuge sind fällig oder werden es bis nächsten Monat`)}</span></div>${huStrip()}</section>
   ${op.length?`<div class="card row sp"><span><strong>${eur(op.reduce((s,r)=>s+jobSum(r),0))}</strong> ${l(`tahsil edilmedi (${op.length} fatura)`,`noch offen (${op.length} Rechnungen)`)}</span>${B('nav','belege',l('Faturaları aç','Rechnungen öffnen'))}</div>`:''}
   <div class="cols"><section class="card"><h2>${nx===today()?l('Bugünkü işler','Heute in der Werkstatt'):nx?l('Sıradaki iş günü: ','Nächster Arbeitstag: ')+fd(nx):l('Randevu yok','Keine Termine')}</h2>${td.filter(t=>t.date===nx).map(t=>apRow(t,1)).join('')||none(l('Planlı randevu yok.','Kein Termin geplant.'))}</section>
-  <section class="card"><h2>${l('Siteden gelenler','Neu von der Webseite')}</h2>${newT().map(reqRow).join('')+newA().map(inqRow).join('')||none(l('Yeni talep yok.','Keine neuen Anfragen.'))}</section></div>`},
+  <section class="card"><h2>${l('Siteden gelenler','Neu von der Webseite')}</h2>${swHint()}${newT().map(reqRow).join('')+newA().map(inqRow).join('')||none(l('Yeni talep yok.','Keine neuen Anfragen.'))}</section></div>`},
 termine(){const by={};D.T.filter(t=>t.st==='ok'||t.st==='fertig').sort((a,b)=>(a.date+a.time<b.date+b.time?-1:1)).forEach(t=>(by[t.date]=by[t.date]||[]).push(t));
   return head(l('Randevular','Termine'),B('newT','',l('Randevu ekle','Termin eintragen'),'p'))
-  +(newT().length?`<section class="card"><h2>${l('Siteden gelen talepler','Anfragen von der Webseite')}</h2>${newT().map(reqRow).join('')}</section>`:'')
+  +(newT().length?`<section class="card"><h2>${l('Siteden gelen talepler','Anfragen von der Webseite')}</h2>${swHint()}${newT().map(reqRow).join('')}</section>`:'')
   +(newA().length?`<section class="card"><h2>${l('İlanlara gelen sorular','Fragen zu Anzeigen')}</h2>${newA().map(inqRow).join('')}</section>`:'')
   +(Object.keys(by).map(d=>`<section class="card"><h2>${fd(d,{weekday:'long',day:'numeric',month:'long'})}</h2>${by[d].map(t=>apRow(t,1)).join('')}</section>`).join('')||none(l('Henüz randevu yok.','Noch keine Termine.')))},
 kunden(){return head(l('Müşteriler','Kunden'),B('newK','',l('Müşteri ekle','Kunde anlegen'),'p'))+`<div><label for="q">${l('İsim, telefon veya plaka ara','Name, Telefon oder Kennzeichen suchen')}</label><input type="search" id="q" value="${esc(q)}" autocomplete="off"></div><div class="card" id="list"></div>`},
@@ -424,20 +461,28 @@ function list(){const el=$('#list');if(!el)return;const r=route(),n=q.trim().toL
     el.innerHTML=tbl(h,D.K.filter(mk).sort((a,b)=>a.name.localeCompare(b.name,'de')).map(k=>{const vs=D.V.filter(v=>v.kid===k.id);return['cust',k.id,`<button class="lk">${esc(k.name)}</button>`,esc(k.tel),`<span class="row">${vs.map(v=>kz(v.kz)).join('')||'–'}</span>`,eur(D.J.filter(j=>vs.some(v=>v.id===j.vid)).reduce((s,j)=>s+jobSum(j),0))]}))}
   if(r==='fahrzeuge'){const h=[l('Plaka','Kennzeichen'),l('Araç','Fahrzeug'),l('Müşteri','Kunde'),l('Son iş','Letzte Arbeit'),'Pickerl'];
     el.innerHTML=tbl(h,D.V.filter(mv).sort((a,b)=>a.kz.localeCompare(b.kz)).map(v=>{const j=jobs(v.id)[0];return['car',v.id,kz(v.kz),`<button class="lk">${esc(v.mod)}</button>`,esc(K(v.kid)?.name),j?`<span>${fd(j.date)}<br><span class="sm mut">${esc(j.it[0]?.t)}</span></span>`:'–',`<span>${huTag(v)}</span>`]}))}}
-const tbl=(h,rows)=>rows.length?`<table class="t stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(([a,i,...c])=>`<tr data-a="${a}" data-i="${i}">${c.map((x,n)=>`<td data-l="${h[n]}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`:none(l('Kayıt bulunamadı.','Nichts gefunden.'));
+const tbl=(h,rows)=>rows.length?`<table class="t stack x-${rows[0][0]}"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(([a,i,...c])=>`<tr data-a="${a}" data-i="${i}">${c.map((x,n)=>`<td data-l="${h[n]}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`:none(l('Kayıt bulunamadı.','Nichts gefunden.'));
 const jobs=vid=>D.J.filter(j=>j.vid===vid).sort((a,b)=>a.date<b.date?1:-1);
 
 /* ---------- Dialoge ---------- */
-const top_=t=>`<div class="row sp" style="flex-wrap:nowrap"><h2 id="dt">${t}</h2><button type="button" class="x" data-a="close" aria-label="${l('Kapat','Schließen')}">×</button></div>`;
+const top_=t=>`<div class="row sp hd"><h2 id="dt">${t}</h2><button type="button" class="x" data-a="close" aria-label="${l('Kapat','Schließen')}">×</button></div>`;
 const kOpt=()=>D.K.map(k=>[k.id,k.name]), vOpt=()=>D.V.map(v=>[v.id,v.kz+', '+v.mod]);
 const sv=(del,i)=>`<div class="row sp"><button class="b p">${l('Kaydet','Speichern')}</button>${del?`<button type="button" class="b" data-a="${del}" data-i="${i}">${l('Sil','Löschen')}</button>`:''}</div>`;
 const posRows=(x,it)=>[0,1,2,3,4,5].map(n=>`<div class="pos"><input id="${x}_t${n}" name="${x}_t${n}" aria-label="${l('İşlem','Arbeit')} ${n+1}" value="${esc(it[n]?.t)}" ${n?'':'required'}><input id="${x}_p${n}" name="${x}_p${n}" type="number" min="0" step="0.01" aria-label="${l('Fiyat','Preis')} ${n+1}" value="${esc(it[n]?.p)}"></div>`).join('');
 const readPos=(x,g)=>[0,1,2,3,4,5].map(n=>({t:g(x+'_t'+n),p:+g(x+'_p'+n)||0})).filter(a=>a.t);
 const nextNo=t=>{const Y=new Date().getFullYear(),a=D.R.filter(r=>r.typ===t&&(t==='kva'||r.no.startsWith(Y+'-'))).map(r=>+r.no.split('-')[1]||0),n=Math.max(0,...a)+1;return t==='kva'?'KV-'+n:Y+'-'+n};
+const IC={home:'<path d="M3 11L12 4l9 7v9h-6v-6H9v6H3z"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',plus:'<path d="M12 5v14M5 12h14" stroke-width="2.6"/>',pk:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2.2 2.4L15.5 9"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const DLG={
+plus(){return`<div class="dv">${top_(l('Ne ekleyelim?','Was möchten Sie anlegen?'))}<div class="menu">${B('newT','',l('Randevu','Termin'),'p')}${B('newK','',l('Müşteri','Kunde'))}${B('newV','',l('Araç','Fahrzeug'))}${B('newR','',l('Teklif','Kostenvoranschlag'))}${B('newL','',l('İlan','Anzeige'))}${B('newV2','',l('Lastik','Reifen'))}</div></div>`},
+more(){return`<div class="dv">${top_(l('Menü','Menü'))}<div class="menu">${NAV().filter(([h])=>!['panel','termine','pickerl'].includes(h)).map(([h,t])=>B('nav',h,t)).join('')}</div><p class="mut sm">${l('Demo, tüm kayıtlar uydurma.','Demo, alle Daten sind erfunden.')}</p><div>${B('reset','',l('Demoyu sıfırla','Demo zurücksetzen'))}</div></div>`},
+notif(){const n=[...newT().map(reqRow),...newA().map(inqRow)],can=HOST&&'Notification'in window&&'serviceWorker'in navigator,pm=can?Notification.permission:'';
+  return`<div class="dv">${top_(l('Bildirimler','Benachrichtigungen'))}<div>${n.join('')||none(l('Yeni bir şey yok.','Nichts Neues.'))}</div><h3>${l('Telefon bildirimi','Benachrichtigung am Telefon')}</h3>
+  ${pm==='granted'?`<p>${l('Açık. Siteden randevu veya soru gelince bu cihazda bildirim çıkar.','Eingeschaltet. Neue Termine und Fragen erscheinen auf diesem Gerät.')}</p><div>${B('pushTest','',l('Deneme bildirimi gönder','Probe senden'))}</div>`:pm==='denied'?`<p>${l('Tarayıcıda engellenmiş. Site ayarlarından bildirime izin ver.','Im Browser blockiert. Bitte in den Seiteneinstellungen erlauben.')}</p>`:can?`<div>${B('pushOn','',l('Telefon bildirimini aç','Benachrichtigungen einschalten'),'p')}</div>`:`<p>${HOST?l('iPhone’da önce Safari’de Paylaş, sonra Ana Ekrana Ekle. Uygulamayı oradan açınca bildirim açılabilir.','Am iPhone zuerst in Safari auf Teilen, dann Zum Home-Bildschirm. Danach in der App einschalten.'):l('Burada bildirim sadece ekranın üstünde görünür.','Hier erscheint die Meldung nur oben im Bildschirm.')}</p><div>${B('pushTest','',l('Nasıl göründüğünü göster','Beispiel zeigen'))}</div>`}
+  <p class="mut sm">${l('Demoda bildirim, talebin gönderildiği cihazda çıkar. Müşterinin telefonundan tamircininkine düşmesi gerçek sürümde sunucuyla çalışır.','In der Demo erscheint die Meldung auf dem Gerät, von dem die Anfrage kommt. Vom Kundenhandy zur Werkstatt geht es in der fertigen Version über einen Server.')}</p></div>`},
 show(i){const x=D.L.find(a=>a.id===i);if(!x)return'';return`<form data-f="inq" data-i="${i}" lang="de">${top_(esc(x.t))}${art(x)}<div class="row sp"><span class="row"><span class="tag">${COND[x.cond]}</span>${x.st==='reserviert'?'<span class="tag warn">Reserviert</span>':''}</span><strong style="font-size:24px">${eur(x.p)}</strong></div><p><strong>${esc(x.facts)}</strong></p><p>${esc(x.desc)}</p><p class="mut sm">Endpreis. Abholung und Bezahlung in der Werkstatt.</p><h3>Interesse? Schreiben Sie uns</h3><div class="g2">${F('i_name','Name','','text','','required')}${F('i_tel','Telefon oder E-Mail','','text','','required')}</div>${F('i_msg','Nachricht','Ist das noch verfügbar?','area')}<div><button class="b p">Anfrage senden</button></div></form>`},
 legal(t){return`<div class="dv">${top_(esc(t))}<p>${t==='Impressum'?'Hier stehen die Pflichtangaben nach § 5 ECG, § 63 GewO und § 25 MedienG: Inhaber, Anschrift, Kontakt, UID-Nummer, Gewerbe, Kammer und Gewerbebehörde.':'Hier steht die Datenschutzerklärung der Werkstatt, zum Beispiel zu Terminanfragen und Pickerl-Erinnerungen.'}</p><p class="mut">In der Demo noch nicht ausgefüllt. Vor dem Start liefert die Werkstatt diese Angaben.</p></div>`},
-cust(i){const k=K(i);if(!k)return'';const vs=D.V.filter(v=>v.kid===i);return`<div class="dv">${top_(esc(k.name))}<dl><dt>${l('Telefon','Telefon')}</dt><dd>${esc(k.tel)}</dd><dt>E-Mail</dt><dd>${esc(k.mail||'–')}</dd>${k.adr?`<dt>${l('Adres','Adresse')}</dt><dd>${esc(k.adr)}</dd>`:''}<dt>${l('Mesaj dili','Sprache')}</dt><dd>${k.lg==='tr'?l('Türkçe','Türkisch'):l('Almanca','Deutsch')}</dd><dt>${l('Mesaj izni','Einwilligung')}</dt><dd>${k.ok?l('Var','Liegt vor'):l('Yok','Fehlt')}</dd>${k.note?`<dt>${l('Not','Notiz')}</dt><dd>${esc(k.note)}</dd>`:''}</dl><h3>${l('Araçları','Fahrzeuge')}</h3><div>${vs.map(v=>`<div class="li">${kz(v.kz)}<div class="gr"><button class="lk" data-a="car" data-i="${v.id}">${esc(v.mod)}</button></div>${huTag(v)}</div>`).join('')||none(l('Araç kaydı yok.','Kein Fahrzeug.'))}</div><div class="row">${B('newV',i,l('Araç ekle','Fahrzeug anlegen'),'p')}${B('editK',i,l('Düzenle','Bearbeiten'))}</div></div>`},
+cust(i){const k=K(i);if(!k)return'';const vs=D.V.filter(v=>v.kid===i);return`<div class="dv">${top_(esc(k.name))}<dl><dt>${l('Telefon','Telefon')}</dt><dd>${esc(k.tel)}</dd><dt>E-Mail</dt><dd>${esc(k.mail||'–')}</dd>${k.adr?`<dt>${l('Adres','Adresse')}</dt><dd>${esc(k.adr)}</dd>`:''}<dt>${l('Mesaj dili','Sprache')}</dt><dd>${k.lg==='tr'?l('Türkçe','Türkisch'):l('Almanca','Deutsch')}</dd><dt>${l('Mesaj izni','Einwilligung')}</dt><dd>${k.ok?l('Var','Liegt vor'):l('Yok','Fehlt')}</dd>${k.note?`<dt>${l('Not','Notiz')}</dt><dd>${esc(k.note)}</dd>`:''}</dl><h3>${l('Araçları','Fahrzeuge')}</h3><div>${vs.map(v=>`<div class="li">${kz(v.kz)}<div class="gr"><button class="lk" data-a="car" data-i="${v.id}">${esc(v.mod)}</button></div>${huTag(v)}</div>`).join('')||none(l('Araç kaydı yok.','Kein Fahrzeug.'))}</div><div class="row">${B('newV',i,l('Araç ekle','Fahrzeug anlegen'),'p')}${call(k.tel)}${B('editK',i,l('Düzenle','Bearbeiten'))}</div></div>`},
 editK(i){const k=K(i)||{lg:'de'};return`<form data-f="K" data-i="${i||''}">${top_(i?l('Müşteriyi düzenle','Kunde bearbeiten'):l('Yeni müşteri','Neuer Kunde'))}<div class="g2">${F('k_name',l('Ad soyad veya firma','Name oder Firma'),k.name,'text','','required')}${F('k_tel',l('Telefon','Telefon'),k.tel,'tel','','required')}${F('k_mail','E-Mail',k.mail,'email')}${F('k_lg',l('Mesaj dili','Sprache für Nachrichten'),k.lg,'sel',[['de',l('Almanca','Deutsch')],['tr',l('Türkçe','Türkisch')]])}</div>${F('k_adr',l('Adres','Adresse'),k.adr)}${F('k_note',l('Not','Notiz'),k.note,'area')}${F('k_ok',l('WhatsApp / SMS / e-posta hatırlatmasına yazılı izin verdi','Einwilligung für Erinnerungen per WhatsApp, SMS oder E-Mail liegt vor'),k.ok,'chk')}${i?'':`<h3>${l('Aracı (istersen sonra)','Fahrzeug (optional)')}</h3><div class="g2">${F('v_kz',l('Plaka','Kennzeichen'))}${F('v_mod',l('Marka ve model','Marke und Modell'))}${F('v_ez',l('İlk tescil ayı','Erstzulassung'),'','month','','placeholder="2021-05"')}${F('v_hu',l('Pickerl’deki ay','Pickerl gelocht bis'),ym(12),'month')}</div>`}${sv(i&&'delK',i)}</form>`},
 car(i){const v=V(i);if(!v)return'';const k=K(v.kid),js=jobs(i),Y=new Date().getFullYear(),ys=[...new Set([...js.map(j=>+j.date.slice(0,4)),Y-1])].sort((a,b)=>b-a);
   return`<div class="dv">${top_(esc(v.mod))}<div class="row" style="gap:18px;flex-wrap:nowrap;align-items:center"><span style="--s:92px">${plk(v.hu)}</span><div style="display:grid;gap:8px;justify-items:start">${kz(v.kz)}<span>${l('Pickerl ayı','Pickerl gelocht bis')} <strong>${fm(v.hu)}</strong></span>${huTag(v)}<span class="sm mut">${l(`Yapılabilir: ${fm(first(v))} – ${fm(last(v))}`,`Möglich von ${fm(first(v))} bis Ende ${fm(last(v))}`)}</span></div></div>
@@ -465,30 +510,47 @@ doc(i){const r=D.R.find(x=>x.id===i);if(!r)return'';const w=D.W,v=V(r.vid),k=K(v
   <div class="row">${re?(r.st==='offen'?B('rSt',i+':bezahlt',l('Ödendi','Als bezahlt markieren'),'p'):'')+(r.st!=='storno'?B('rSt',i+':storno',l('İptal et (Storno)','Stornieren')):''):r.st==='offen'?B('kvOk',i,l('Kabul edildi, randevu ver','Angenommen, Termin geben'),'p')+B('editR',i,l('Düzenle','Bearbeiten')):B('kvRe',i,l('Faturaya çevir','Rechnung daraus erstellen'),'p')}</div></div>`},
 editR(i){const r=D.R.find(x=>x.id===i)||{it:[]};if(!D.V.length)return DLG.editK('');return`<form data-f="R" data-i="${i||''}">${top_(l('Teklif (Kostenvoranschlag)','Kostenvoranschlag'))}${F('r_vid',l('Araç','Fahrzeug'),r.vid,'sel',vOpt())}<div><div class="pos"><strong class="sm">${l('İşlem veya parça','Arbeit oder Teil')}</strong><strong class="sm">${l('KDV dahil €','Brutto €')}</strong></div>${posRows('r',r.it)}</div>${F('r_nb',l('Üstüne „unverbindlich“ yaz (yazmazsa tüketiciye karşı bağlayıcıdır, § 5 KSchG)','Als unverbindlich kennzeichnen (sonst gilt er gegenüber Verbrauchern als verbindlich, § 5 KSchG)'),r.nb??true,'chk')}${sv(i&&'delR',i)}</form>`}
 };
-function open_(name,...a){const h=DLG[name](...a);if(!h)return;dlgNow=[name,...a];const d=$('#dlg');d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0;hint()}
+function open_(name,...a){const h=DLG[name](...a);if(!h)return;dlgNow=[name,...a];const d=$('#dlg');d.innerHTML=h;d.style.transform='';d.classList.toggle('up',!d.open);if(!d.open)d.showModal();d.scrollTop=0;hint()}
 function hint(){const h=$('#t_hint');if(!h)return;const d=$('#t_date').value,t=$('#t_time').value,n=d&&t?busy(d,t,h.closest('form').dataset.i):0,c=d&&closed(d);h.hidden=!c&&n<D.W.cap;
   h.textContent=c?l('Bu gün kapalı görünüyor. Yine de kaydedebilirsin.','An diesem Tag ist geschlossen. Speichern geht trotzdem.'):l(`Bu saatte zaten ${n} randevu veya talep var. Yine de kaydedebilirsin.`,`Zu dieser Zeit gibt es schon ${n} ${n===1?'Termin oder Anfrage':'Termine oder Anfragen'}. Speichern geht trotzdem.`)}
 const close_=()=>{dlgNow=null;if($('#dlg').open)$('#dlg').close()};
 $('#dlg').addEventListener('close',()=>dlgNow=null);
 
 /* ---------- Darstellung ---------- */
+let shown='';
+const tab=(h,i,t,n)=>`<a href="#${h}" ${route()===h?'aria-current="page"':''}>${ic(i)}${t}${n?`<b>${n}</b>`:''}</a>`;
 const route=()=>{const h=location.hash.slice(1);return VIEW[h]?h:'start'};
 function render(){const r=route(),s=r==='start';document.documentElement.lang=s?'de':lang;
-  $('#bar').innerHTML=`<div class="seg"><button data-a="toSite" aria-pressed="${s}">${l('Web sitesi','Webseite')}</button><button data-a="nav" data-i="panel" aria-pressed="${!s}">Panel</button></div><span class="n">${l('Demo, tüm kayıtlar uydurma','Demo, alle Daten sind erfunden')}</span><button id="reset" data-a="reset">${l('Demoyu sıfırla','Demo zurücksetzen')}</button><div class="seg">${['tr','de'].map(x=>`<button data-a="lang" data-i="${x}" aria-pressed="${lang===x}">${x.toUpperCase()}</button>`).join('')}</div>`;
+  $('#bar').innerHTML=`<div class="seg"><button data-a="toSite" aria-pressed="${s}">${l('Web sitesi','Webseite')}</button><button data-a="nav" data-i="panel" aria-pressed="${!s}">Panel</button></div><span class="n"><span class="sh">Demo</span><span class="lg">${l('Demo, tüm kayıtlar uydurma','Demo, alle Daten sind erfunden')}</span></span><button id="reset" data-a="reset">${l('Demoyu sıfırla','Demo zurücksetzen')}</button>${s?'':`<button id="bell" data-a="notif" aria-label="${l('Bildirimler','Benachrichtigungen')}: ${newT().length+newA().length}">${ic('bell')}${newT().length+newA().length?`<b>${newT().length+newA().length}</b>`:''}</button>`}<div class="seg">${['tr','de'].map(x=>`<button data-a="lang" data-i="${x}" aria-pressed="${lang===x}">${x.toUpperCase()}</button>`).join('')}</div>`;
   const c={termine:newT().length+newA().length,pickerl:D.V.filter(v=>mdiff(v.hu)<=0).length};
-  $('#app').innerHTML=s?site():`<div id="pan"><nav aria-label="Panel">${NAV().map(([h,t])=>`<a href="#${h}" ${h===r?'aria-current="page"':''}>${t}${c[h]?`<span class="ct">${c[h]}</span>`:''}</a>`).join('')}</nav><main>${VIEW[r]()}</main></div>`;
+  $('#app').innerHTML=s?site():`<div id="pan"><nav aria-label="Panel">${NAV().map(([h,t])=>`<a href="#${h}" ${h===r?'aria-current="page"':''}>${t}${c[h]?`<span class="ct">${c[h]}</span>`:''}</a>`).join('')}</nav><main class="${r!==shown?'go':''}">${VIEW[r]()}</main></div><div id="tabs" role="navigation" aria-label="${l('Ana menü','Hauptmenü')}">${tab('panel','home',l('Bugün','Heute'))}${tab('termine','cal',l('Randevu','Termine'),c.termine)}<button class="plus" data-a="plus" aria-label="${l('Ekle','Anlegen')}"><span>${ic('plus')}</span></button>${tab('pickerl','pk','Pickerl',c.pickerl)}<button data-a="more" ${['panel','termine','pickerl'].includes(r)?'':'aria-current="page"'}>${ic('more')}${l('Menü','Menü')}</button></div>`;shown=r;document.body.classList.toggle('app',!s);
   if(s){huCheck();cal()}else{list();const n=$('#pan nav'),a=$('#pan nav [aria-current]');if(a)n.scrollLeft=a.offsetLeft-20}}
 const go=h=>{if(route()===h){render();return}location.hash=h};
 addEventListener('hashchange',()=>{if(route()!=='pickerl')huF=null;q='';close_();render();scrollTo(0,0)});
+
+/* ---------- Benachrichtigung ----------
+   HOST: eigene Adresse mit sw.js (dort gehen echte Systemmeldungen). Sonst nur die Meldung in der Seite. */
+const HOST=document.documentElement.hasAttribute('data-host');
+let sw=null,pt;
+if(HOST&&'serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>sw=r).catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='termine'){close_();go('termine')}})}
+const buzz=p=>{try{navigator.vibrate?.(p)}catch(e){}};
+const msgOf=x=>x.lid!==undefined?[l('İlana soru geldi','Frage zu einer Anzeige'),`${x.name}: ${D.L.find(i=>i.id===x.lid)?.t||''}`]:[l('Yeni randevu talebi','Neue Terminanfrage'),`${x.name}, ${x.svc}, ${fd(x.date,{day:'2-digit',month:'2-digit'})} ${x.time}`];
+async function push(x,origin){const[t,b]=msgOf(x);buzz([90,50,90]);
+  if(origin&&sw&&Notification.permission==='granted')try{await sw.showNotification(t,{body:b,tag:x.id,icon:'icon-192.png',badge:'icon-192.png',vibrate:[90,50,90]});return}catch(e){}
+  const el=$('#push'),dl=$('#dlg');if(dl.open&&!dlgNow)dl.close();el.hidden=true;void el.offsetWidth;
+  el.innerHTML=`<span class="ic">${ic('bell')}</span><button class="go" data-a="pushGo"><strong>${esc(t)}</strong><br><span class="sm">${esc(b)}</span>${origin?`<br><span class="sm mut">${l('Demo: tamircinin telefonunda böyle çıkar','Demo: so erscheint es am Telefon der Werkstatt')}</span>`:''}</button><button class="x" data-a="pushX" aria-label="${l('Kapat','Schließen')}">×</button>`;el.hidden=false;clearTimeout(pt);pt=setTimeout(()=>el.hidden=true,9000)}
+const sample_=()=>({id:'probe',name:'Deniz Aydın',svc:'Service',date:today(),time:'09:00'});
 
 /* ---------- Aktionen ---------- */
 const del=(arr,i,msg)=>{commit(()=>D[arr]=D[arr].filter(x=>x.id!==i),msg)};
 const DEL=()=>l('Silindi.','Gelöscht.');
 const ACT={
-  toSite(){go('start')},nav(i){go(i)},
+  toSite(){go('start')},nav(i){close_();go(i)},
   lang(i){lang=i;save();const n=dlgNow;render();if(n)open_(...n)},
-  reset(){commit(()=>{D=seed();sent='';huF=null},l('Demo başa döndü.','Demo ist zurückgesetzt.'))},
+  reset(){close_();commit(()=>{D=seed();sent='';huF=null},l('Demo başa döndü.','Demo ist zurückgesetzt.'))},
   undo(){if(undo){D=JSON.parse(undo);fix();undo=null;save();close_();render();$('#toast').hidden=true}},
+  plus(){open_('plus')},more(){open_('more')},notif(){open_('notif')},pushX(){$('#push').hidden=true},pushGo(){$('#push').hidden=true;close_();sent='';go('termine')},
+  pushTest(){close_();push(sample_(),true)},pushOn(){Notification.requestPermission().then(p=>{open_('notif');if(p==='granted')push(sample_(),true)})},
   close:close_,again(){sent='';render();$('#s-book').scrollIntoView()},toPanel(){sent='';go('termine')},
   cat(i){catF=i;const y=scrollY;render();scrollTo(0,y)},
   huBook(){const s=$('#b_svc');if(s){const o=[...s.options].find(o=>/57a|Pickerl/.test(o.value));if(o)s.value=o.value}else{sent='';render()}$('#s-book').scrollIntoView({behavior:'smooth'})},
@@ -505,9 +567,9 @@ const ACT={
   delR(i){close_();del('R',i,DEL())},swapOk(i){commit(()=>{const v=V(i);v.hu=swap(v);v.sw=1},l('Yeni Pickerl ayı kaydedildi.','Neue Lochung gespeichert.'))},
   newL(){open_('editL','')},editL(i){open_('editL',i)},remind(i){open_('remind',i)},
   doneT(i){const t=D.T.find(x=>x.id===i);open_('editJ','',t.vid,i)},
-  okT(i){const t=D.T.find(x=>x.id===i);let neu=false;commit(()=>{let v=byKz(t.kz);if(!v){neu=true;let k=D.K.find(k=>k.tel.replace(/\D/g,'')===t.tel.replace(/\D/g,''));if(!k){k={id:uid(),name:t.name,tel:t.tel,mail:'',lg:'de',ok:false,adr:'',note:''};D.K.push(k)}v={id:uid(),kid:k.id,kz:t.kz,mod:t.mod||'–',fuel:'Benzin',km:0,hu:ym(0)};v=car0(v);D.V.push(v)}t.vid=v.id;t.st='ok'},l('Randevu onaylandı.','Termin bestätigt.'));if(neu)toast(l('Onaylandı, müşteri ve araç kaydı açıldı. Pickerl tarihini araca gir.','Bestätigt, Kunde und Fahrzeug angelegt. Pickerl-Monat bitte ergänzen.'),true)},
-  noT(i){commit(()=>D.T.find(x=>x.id===i).st='nein',l('Talep reddedildi. Müşteriye haber ver.','Abgelehnt. Bitte dem Kunden Bescheid geben.'))},
-  inqOk(i){commit(()=>D.A.find(x=>x.id===i).st='ok',l('Tamamlandı.','Erledigt.'))},
+  okT(i){close_();buzz(30);const t=D.T.find(x=>x.id===i);let neu=false;commit(()=>{let v=byKz(t.kz);if(!v){neu=true;let k=D.K.find(k=>k.tel.replace(/\D/g,'')===t.tel.replace(/\D/g,''));if(!k){k={id:uid(),name:t.name,tel:t.tel,mail:'',lg:'de',ok:false,adr:'',note:''};D.K.push(k)}v={id:uid(),kid:k.id,kz:t.kz,mod:t.mod||'–',fuel:'Benzin',km:0,hu:ym(0)};v=car0(v);D.V.push(v)}t.vid=v.id;t.st='ok'},l('Randevu onaylandı.','Termin bestätigt.'));if(neu)toast(l('Onaylandı, müşteri ve araç kaydı açıldı. Pickerl tarihini araca gir.','Bestätigt, Kunde und Fahrzeug angelegt. Pickerl-Monat bitte ergänzen.'),true)},
+  noT(i){close_();buzz(30);commit(()=>D.T.find(x=>x.id===i).st='nein',l('Talep reddedildi. Müşteriye haber ver.','Abgelehnt. Bitte dem Kunden Bescheid geben.'))},
+  inqOk(i){close_();commit(()=>D.A.find(x=>x.id===i).st='ok',l('Tamamlandı.','Erledigt.'))},
   stL(s){const[i,st]=s.split(':');commit(()=>D.L.find(x=>x.id===i).st=st,st==='aktiv'?l('İlan sitede yayında.','Anzeige ist online.'):l('Satıldı, siteden kalktı.','Verkauft, nicht mehr auf der Webseite.'))},
   delK(i){close_();commit(()=>{rmV(D.V.filter(v=>v.kid===i).map(v=>v.id));D.K=D.K.filter(k=>k.id!==i)},l('Müşteri, araçları ve kayıtları silindi.','Kunde mit Fahrzeugen und Verlauf gelöscht.'))},
   delV(i){close_();commit(()=>rmV([i]),DEL())},
@@ -531,8 +593,8 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 const up=(arr,i,o,x={})=>{const a=D[arr].find(z=>z.id===i);if(a)Object.assign(a,o);else D[arr].push({id:uid(),...x,...o})};
 const SUB={
   book(f,g){if(!g('b_time')||!slots(g('b_date')).includes(g('b_time'))){cal();const e=$('#calE');e.textContent=g('b_date')?'Bitte wählen Sie eine freie Uhrzeit.':'Bitte wählen Sie Tag und Uhrzeit.';e.hidden=false;$('#cal').scrollIntoView({block:'center'});return}
-    calM='';commit(()=>D.T.push({id:uid(),date:g('b_date'),time:g('b_time'),svc:g('b_svc'),name:g('b_name'),tel:g('b_tel'),kz:g('b_kz').toUpperCase(),mod:g('b_mod'),note:g('b_note'),st:'neu',web:1}),'Anfrage gespeichert.');sent=`${g('b_svc')} am ${day(g('b_date')).toLocaleDateString('de-AT')} um ${g('b_time')} Uhr`;render();$('#s-book').scrollIntoView()},
-  inq(f,g,i){close_();commit(()=>D.A.push({id:uid(),lid:i,name:g('i_name'),tel:g('i_tel'),msg:g('i_msg'),date:today(),st:'neu'}),'Ihre Anfrage ist angekommen.')},
+    calM='';commit(()=>D.T.push({id:uid(),date:g('b_date'),time:g('b_time'),svc:g('b_svc'),name:g('b_name'),tel:g('b_tel'),kz:g('b_kz').toUpperCase(),mod:g('b_mod'),note:g('b_note'),st:'neu',web:1}),'Anfrage gespeichert.');sent=`${g('b_svc')} am ${day(g('b_date')).toLocaleDateString('de-AT')} um ${g('b_time')} Uhr`;render();$('#s-book').scrollIntoView();$('#toast').hidden=true;const n=D.T.at(-1);setTimeout(()=>push(n,true),900)},
+  inq(f,g,i){close_();commit(()=>D.A.push({id:uid(),lid:i,name:g('i_name'),tel:g('i_tel'),msg:g('i_msg'),date:today(),st:'neu'}),'Ihre Anfrage ist angekommen.');const n=D.A.at(-1);setTimeout(()=>push(n,true),900)},
   K(f,g,i){const o={name:g('k_name'),tel:g('k_tel'),mail:g('k_mail'),lg:g('k_lg'),adr:g('k_adr'),note:g('k_note'),ok:f.elements.k_ok.checked};let id=i;commit(()=>{up('K',i,o);if(!i){id=D.K.at(-1).id;if(g('v_kz'))D.V.push(car0({kid:id,kz:g('v_kz').toUpperCase(),mod:g('v_mod')||'–',hu:mon(g('v_hu')),ez:mon(g('v_ez'),'')}))}},l('Müşteri kaydedildi.','Kunde gespeichert.'));open_('cust',id)},
   V(f,g,i){const kzv=g('v_kz').toUpperCase(),dup=byKz(kzv);if(dup&&dup.id!==i){toast(l('Bu plaka zaten kayıtlı.','Dieses Kennzeichen gibt es schon.'));f.elements.v_kz.focus();return}
     const o={kid:g('v_kid'),kz:kzv,mod:g('v_mod'),cls:g('v_cls'),ez:mon(g('v_ez'),''),tw:g('v_tw'),tm:+g('v_tm')||0,fuel:g('v_fuel'),km:+g('v_km')||0,hu:mon(g('v_hu')),tire:g('v_tire'),vin:g('v_vin').toUpperCase()};let id=i;commit(()=>{const old=V(i);if(old&&old.hu!==o.hu)o.rem='';if(i)Object.assign(old,o);else{const n=car0(o);id=n.id;D.V.push(n)}},l('Araç kaydedildi.','Fahrzeug gespeichert.'));open_('car',id)},
@@ -557,10 +619,21 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='t_date'||t.id
 /* Webseite und Panel in zwei Tabs: Änderungen sofort übernehmen, offene Eingaben nicht stören */
 let stale=false;
 const fresh=()=>{stale=false;render()};
-addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{D=JSON.parse(e.newValue).D}catch(x){return}fix();undo=null;$('#toast').hidden=true;
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;const old=new Set([...D.T,...D.A].map(x=>x.id));try{D=JSON.parse(e.newValue).D}catch(x){return}fix();undo=null;$('#toast').hidden=true;
   const typed=[...$('#bk')?.elements||[]].some(x=>x.type!=='hidden'&&x.tagName!=='SELECT'&&x.value);
-  if(dlgNow||route()==='website')stale=true;else if(typed)cal();else fresh()});
+  if(dlgNow||route()==='website')stale=true;else if(typed)cal();else fresh();
+  const n=[...D.T,...D.A].filter(x=>x.st==='neu'&&!old.has(x.id)&&(x.web||x.lid!==undefined)).at(-1);if(n&&route()!=='start')push(n)});
 $('#dlg').addEventListener('close',()=>{if(stale&&route()!=='website')fresh()});
+
+/* Wischen: Anfrage nach rechts bestätigen, nach links ablehnen; Dialog nach unten schließen */
+let g=null;
+const phone=()=>matchMedia('(max-width:640px)').matches;
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!phone()||e.target.closest('button,a,input'))return;const r=e.target.closest('[data-sw]'),h=e.target.closest('.hd');
+  if(r)g={el:r,x:e.clientX,d:0};else if(h)g={el:$('#dlg'),y:e.clientY,d:0,down:1}});
+document.addEventListener('pointermove',e=>{if(!g)return;if(g.down){g.d=Math.max(0,e.clientY-g.y);g.el.style.transform=`translateY(${g.d}px)`;return}
+  g.d=e.clientX-g.x;if(Math.abs(g.d)<8)return;g.el.classList.add('drag');g.el.style.transform=`translateX(${g.d}px)`;g.el.classList.toggle('yes',g.d>90);g.el.classList.toggle('no',g.d<-90)});
+const drop=e=>{if(!g)return;const{el,d,down}=g,id=el.dataset.sw;g=null;el.style.transform='';el.classList.remove('drag','yes','no');if(e.type==='pointercancel')return;if(down){if(d>90)close_()}else if(Math.abs(d)>90)setTimeout(()=>ACT[d>0?'okT':'noT'](id),60)};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 
 /* Entwürfe über eine neue Version hinweg behalten */
 const hot=window.claude?.hot;
