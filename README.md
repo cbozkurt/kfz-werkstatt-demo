@@ -12,3 +12,5 @@ PDF: [jsPDF](https://github.com/parallax/jsPDF) (MIT) und Barlow (SIL OFL), beid
 Belege lesen: [PDF.js](https://github.com/mozilla/pdf.js) und [Tesseract.js](https://github.com/naptha/tesseract.js) samt deutschen Sprachdaten (alle Apache 2.0), ebenfalls in `vendor/`. Das Lesen läuft im Browser, Dateien liegen nur in der IndexedDB des Besuchers.
 
 KI: Ohne Schlüssel zeigt das Panel als "Demo" markierte Beispielantworten. Wer einen eigenen Claude-API-Schlüssel eingibt, schickt Belege und Fragen direkt vom Browser an Anthropic. Der Schlüssel steht nicht im Code, er liegt nur im localStorage. Für den echten Betrieb gehört er auf einen Server.
+
+Aufträge, Unterschrift, Arbeitszeit, Team- und Hebebühnenplan, Fotos, Zulassungsschein lesen, Kassabuch, Mahnungen und Bankabgleich laufen ebenfalls nur im Browser. Das Kassabuch ist keine Registrierkasse nach RKSV. SMS und WhatsApp öffnen nur die App am Gerät.
