@@ -1,11 +1,13 @@
-# Werkstatt am Kanal
+# Werkpult
 
-Demo einer Webseite mit Verwaltung für eine Kfz-Werkstatt in Österreich. Alle Namen, Nummern und Preise sind erfunden.
+Webseite und Verwaltung für Kfz-Werkstätten. Hier die Demo "Werkstatt am Kanal": Webseite mit Verwaltung für eine Kfz-Werkstatt in Österreich. Alle Namen, Nummern und Preise sind erfunden.
 
 - Webseite: `/`
 - Panel: `/panel/`
 
 Eine einzelne HTML-Datei ohne Server. Eingaben bleiben im Browser des Besuchers (localStorage).
+
+E-Rechnung als UBL-Datei: XRechnung 3.0 für Kunden in Deutschland, Peppol BIS Billing 3.0 für Kunden mit UID, sonst EN 16931. Export der Ausgangsrechnungen für DATEV (EXTF), BMD und RZL.
 
 PDF: [jsPDF](https://github.com/parallax/jsPDF) (MIT) und Barlow (SIL OFL), beide in `vendor/` mit Lizenztext.
 
