@@ -83,7 +83,7 @@ export function offer(s, C, today) {
 }
 
 /* Was Besucher der Webseite sehen dürfen */
-const W_PUB = ['name', 'h', 'p', 'ban', 'banOn', 'lstOn', 'huOn', 'col', 'tel', 'mail', 'adr', 'uid', 'own', 'fn', 'logo', 'nameOn', 'about', 'open', 'off', 'hrs', 'svc', 'cap', 'cc', 'tr', 'en', 'imp', 'dse'];
+const W_PUB = ['name', 'h', 'p', 'ban', 'banOn', 'lstOn', 'huOn', 'col', 'tel', 'mail', 'adr', 'uid', 'own', 'fn', 'logo', 'nameOn', 'about', 'open', 'off', 'hrs', 'svc', 'cap', 'cc', 'tr', 'en', 'imp', 'dse', 'lk'];
 export const publicSite = (w, L, C, T, today) => ({
   W: Object.fromEntries(W_PUB.filter(k => w[k] !== undefined).map(k => [k, k === 'svc' ? w.svc.filter(s => s.on) : w[k]])),
   L: L.filter(x => x.st === 'aktiv' || x.st === 'reserviert'),
