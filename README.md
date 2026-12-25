@@ -4,6 +4,7 @@ Webseite und Verwaltung für Kfz-Werkstätten. Hier die Demo "Werkstatt am Kanal
 
 - Webseite: `/`
 - Panel: `/panel/`
+- Echter Betrieb mit Anmeldung, gemeinsamem Datenstand und Sicherung: [`server/`](server/README.md)
 
 Eine einzelne HTML-Datei ohne Server. Eingaben bleiben im Browser des Besuchers (localStorage).
 
