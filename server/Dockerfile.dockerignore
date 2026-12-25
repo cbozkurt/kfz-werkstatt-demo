@@ -1,0 +1,11 @@
+*
+!index.html
+!sw.js
+!app.webmanifest
+!favicon.svg
+!icon-*.png
+!apple-touch-icon.png
+!vendor
+!marke
+!server/*.mjs
+!server/client.js

@@ -1,0 +1,15 @@
+# Start: docker compose -f server/compose.yaml up -d --build
+services:
+  werkpult:
+    build: { context: .., dockerfile: server/Dockerfile }
+    restart: unless-stopped
+    volumes: [daten:/data, ./backup:/backup]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, caddy:/data]
+    depends_on: [werkpult]
+volumes: { daten: {}, caddy: {} }
