@@ -79,4 +79,4 @@ Jede Werkstatt verbindet ihre eigenen Konten im Panel unter „Verbindungen“, 
 
 ## Noch nicht enthalten
 
-Teilelieferanten, Audatex/DAT, § 57a-Schnittstelle. Meldungen über neue Termine kommen nur, solange das Panel offen ist.
+Direkter Datenaustausch mit Teilelieferanten, Audatex/DAT und § 57a-Programmen. Die Werkstatt trägt ihre Seiten unter „Verbindungen“ ein, der Knopf öffnet sie und kopiert die passende Nummer. Meldungen über neue Termine kommen nur, solange das Panel offen ist.
